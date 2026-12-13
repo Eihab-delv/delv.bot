@@ -95,7 +95,11 @@ export const MEDIA = {
   heroVideo: "",
   heroPoster: "",
   /** Instagram post or reel links, e.g. "https://www.instagram.com/reel/XXXX/". */
-  instagramPosts: [] as string[],
+  instagramPosts: [
+    "https://www.instagram.com/reel/DgK43bRok_P/", // Istishari Hospital visit
+    "https://www.instagram.com/reel/DfP2VnwjUUH/", // Radio JU 94.9 · Laylat Samar
+    "https://www.instagram.com/p/DfhRQujDufR/", // Jordan Rugby final, Aqaba
+  ] as string[],
 } as const;
 
 /** Real client logos/names only — never invent these. */

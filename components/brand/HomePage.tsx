@@ -265,7 +265,7 @@ export default function HomePage({ lang }: { lang: Lang }) {
                 src={`${u.replace(/\/?$/, "/")}embed`}
                 title="Nashmi on Instagram"
                 loading="lazy"
-                className="h-[560px] w-full rounded-3xl border border-night-line bg-white"
+                className="h-[620px] w-full rounded-3xl border border-night-line bg-white"
                 allow="encrypted-media"
               />
             ))}

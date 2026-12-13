@@ -45,6 +45,9 @@ export const en = {
       { name: "962", body: "Live interview on the national youth programme." },
       { name: "University of Jordan", body: "Welcomed the University president in person." },
       { name: "Jordan Create", body: "A live demo for the conference crowd." },
+      { name: "Istishari Hospital", body: "Visited patients and guests with a touch of the future." },
+      { name: "Radio JU 94.9", body: "Guest on the evening show Laylat Samar." },
+      { name: "Jordan Rugby", body: "Cheered the national team at the final in Aqaba." },
     ],
   },
   meet: {
