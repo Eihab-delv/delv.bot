@@ -1,4 +1,5 @@
 import "../globals.css";
+import Fonts from "../fonts";
 import SiteShell from "@/components/SiteShell";
 import { rootMetadata, viewport as rootViewport } from "@/lib/rootMetadata";
 
@@ -9,14 +10,9 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html lang="ar" dir="rtl" className="dark">
       <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link
-          rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap"
-        />
+        <Fonts />
       </head>
-      <body className="min-h-screen bg-ink text-paper antialiased selection:bg-neon-500 selection:text-ink">
+      <body className="min-h-screen bg-night text-sand antialiased selection:bg-crimson selection:text-white">
         <SiteShell lang="ar">{children}</SiteShell>
       </body>
     </html>

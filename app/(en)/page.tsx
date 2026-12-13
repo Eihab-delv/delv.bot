@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
-import HomeView from "@/components/views/HomeView";
+import HomePage from "@/components/brand/HomePage";
 import { pageMetadata } from "@/lib/meta";
 
-export const metadata: Metadata = pageMetadata("en", { path: "/", title: "Nashmi.bot" });
+export const metadata: Metadata = pageMetadata("en", { path: "/" });
 
 export default function Page() {
-  return <HomeView lang="en" />;
+  return <HomePage lang="en" />;
 }

@@ -8,6 +8,11 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
+        // Nashmi brand
+        night: { DEFAULT: "#0b1220", soft: "#0f182b", card: "#131e34", line: "#22304d" },
+        sand: { DEFAULT: "#f3ebdd", dim: "#b8b1a5" },
+        crimson: { DEFAULT: "#b91c4a", light: "#e0386b" },
+        cyan: { DEFAULT: "#5fd4e6" },
         // Pitch-black base
         ink: {
           DEFAULT: "#06060a",
@@ -38,9 +43,10 @@ const config: Config = {
         },
       },
       fontFamily: {
-        sans: ["ui-sans-serif", "system-ui", "-apple-system", "Segoe UI", "Roboto", "Inter", "sans-serif"],
+        arabic: ['"IBM Plex Sans Arabic"', "ui-sans-serif", "system-ui", "sans-serif"],
+        sans: ["Inter", "ui-sans-serif", "system-ui", "-apple-system", "Segoe UI", "Roboto", "sans-serif"],
         mono: ["ui-monospace", "SFMono-Regular", "Menlo", "Monaco", "Consolas", "monospace"],
-        display: ["ui-sans-serif", "system-ui", "-apple-system", "Inter", "sans-serif"],
+        display: ['"Space Grotesk"', "Inter", "ui-sans-serif", "system-ui", "sans-serif"],
       },
       boxShadow: {
         "neon-sm": "0 0 20px rgba(168, 85, 247, 0.25)",

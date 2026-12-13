@@ -1,5 +1,5 @@
-import { NotFoundView } from "@/components/views/SimpleViews";
+import NotFoundPage from "@/components/brand/NotFoundPage";
 
 export default function NotFound() {
-  return <NotFoundView lang="en" />;
+  return <NotFoundPage lang="en" />;
 }

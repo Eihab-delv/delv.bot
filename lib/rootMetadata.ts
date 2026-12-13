@@ -1,9 +1,9 @@
 import type { Metadata, Viewport } from "next";
-import { getContent } from "./content";
+import { getCopy } from "./nashmi";
 import { IMAGES, SITE_URL, type Lang } from "./site";
 
 export function rootMetadata(lang: Lang): Metadata {
-  const c = getContent(lang);
+  const c = getCopy(lang);
   return {
     // Origin only — asset paths already include the base path
     metadataBase: new URL(new URL(SITE_URL).origin),
@@ -11,7 +11,7 @@ export function rootMetadata(lang: Lang): Metadata {
     description: c.meta.description,
     openGraph: {
       type: "website",
-      siteName: c.brand.name,
+      siteName: "Nashmi",
       title: c.meta.ogTitle,
       description: c.meta.description,
       images: [{ url: IMAGES.og, width: 1200, height: 630, alt: c.meta.ogTitle }],
@@ -20,4 +20,4 @@ export function rootMetadata(lang: Lang): Metadata {
   };
 }
 
-export const viewport: Viewport = { themeColor: "#06060a", colorScheme: "dark" };
+export const viewport: Viewport = { themeColor: "#0b1220", colorScheme: "dark" };
