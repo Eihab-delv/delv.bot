@@ -86,8 +86,14 @@ export default function HomePage({ lang }: { lang: Lang }) {
             <p className="mt-7 text-sm text-sand-dim">{c.hero.tags}</p>
           </div>
           {!MEDIA.heroVideo && (
-            <div className="relative hidden lg:col-span-5 lg:block">
-              <NashmiFigure label="Nashmi" className="mx-auto h-[560px] w-auto" />
+            <div className="relative lg:col-span-5">
+              <figure className="relative mx-auto max-w-md overflow-hidden rounded-[2rem] border border-sand/10 shadow-2xl shadow-crimson/20">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={`${BASE}${MEDIA.heroPhoto.src}`} alt={c.hero.title} className="aspect-[9/10] w-full object-cover" fetchPriority="high" />
+                <figcaption className="absolute bottom-4 start-4 rounded-full bg-night/80 px-3 py-1 text-xs font-semibold text-sand backdrop-blur">
+                  {MEDIA.heroPhoto.caption[lang]}
+                </figcaption>
+              </figure>
             </div>
           )}
         </div>
@@ -210,9 +216,14 @@ export default function HomePage({ lang }: { lang: Lang }) {
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {LOOK_ORDER.map((l) => (
             <div key={l} className="overflow-hidden rounded-3xl border border-night-line bg-night">
-              <div className="flex h-64 items-end justify-center bg-gradient-to-b from-night-card to-night pt-4">
-                <NashmiFigure look={l === "themed" ? "suit" : l} label={c.looks.tiers[l].name} animate={false} className="h-60 w-auto" />
-              </div>
+              {MEDIA.lookPhotos[l] ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img src={`${BASE}${MEDIA.lookPhotos[l]}`} alt={c.looks.tiers[l].name} loading="lazy" className="h-64 w-full object-cover object-[center_40%]" />
+              ) : (
+                <div className="flex h-64 items-end justify-center bg-gradient-to-b from-night-card to-night pt-4">
+                  <NashmiFigure look={l} label={c.looks.tiers[l].name} animate={false} className="h-60 w-auto" />
+                </div>
+              )}
               <div className="p-5">
                 <h3 className="font-semibold text-sand">{c.looks.tiers[l].name}</h3>
                 <p className="mt-1 text-sm text-sand-dim">{c.looks.tiers[l].body}</p>
@@ -257,6 +268,17 @@ export default function HomePage({ lang }: { lang: Lang }) {
       {/* ── Watch him in action ──────────────────────────────────────────── */}
       <Section id="watch" className="bg-night-soft/50">
         <Heading eyebrow={c.watch.eyebrow} title={c.watch.title} body={c.watch.body} />
+        {MEDIA.gallery.length > 0 && (
+          <ul className="mb-8 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3">
+            {MEDIA.gallery.map((g) => (
+              <li key={g.src} className="group relative overflow-hidden rounded-3xl border border-night-line">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={`${BASE}${g.src}`} alt={g[lang]} loading="lazy" className="aspect-square w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+                <p className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-night/90 to-transparent p-4 pt-10 text-sm font-medium text-sand">{g[lang]}</p>
+              </li>
+            ))}
+          </ul>
+        )}
         {MEDIA.instagramPosts.length > 0 ? (
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {MEDIA.instagramPosts.map((u) => (

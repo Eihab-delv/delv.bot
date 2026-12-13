@@ -94,6 +94,19 @@ export const CITIES: { id: string; travel: number | null }[] = [
 export const MEDIA = {
   heroVideo: "",
   heroPoster: "",
+  /** Real photo shown in the hero while there is no video. */
+  heroPhoto: { src: "/nashmi/ju-walk.webp", caption: { en: "University of Jordan", ar: "الجامعة الأردنية" } },
+  /** Real photos for look cards (others fall back to the illustration). */
+  lookPhotos: { signature: "/nashmi/ju-closeup.webp", themed: "/nashmi/rugby-keffiyeh.webp" } as Partial<Record<string, string>>,
+  /** Real moments gallery (from @nashmi.bot). */
+  gallery: [
+    { src: "/nashmi/ju-red-carpet.webp", en: "Walking the red carpet at the University of Jordan", ar: "على السجادة الحمراء بالجامعة الأردنية" },
+    { src: "/nashmi/ju-students.webp", en: "Meeting students on campus", ar: "مع الطلاب بالحرم الجامعي" },
+    { src: "/nashmi/rugby-ball.webp", en: "Game face on at the Jordan Rugby final, Aqaba", ar: "جاهز للمباراة بنهائي الرغبي بالعقبة" },
+    { src: "/nashmi/rugby-interview.webp", en: "Giving a TV interview in Aqaba", ar: "مقابلة تلفزيونية بالعقبة" },
+    { src: "/nashmi/ju-crowd.webp", en: "Everyone wants a photo", ar: "الكل بدّه صورة معه" },
+    { src: "/nashmi/ju-photo.webp", en: "A photo moment with guests", ar: "لحظة تصوير مع الضيوف" },
+  ],
   /** Instagram post or reel links, e.g. "https://www.instagram.com/reel/XXXX/". */
   instagramPosts: [
     "https://www.instagram.com/reel/DgK43bRok_P/", // Istishari Hospital visit
